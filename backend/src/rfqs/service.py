@@ -10,7 +10,6 @@ from src.rfqs.models import Bid, Kind, Log, Rfq, Status
 from src.rfqs.rules import ceiling, in_window, live_status, next_close, reason
 from src.rfqs.schema import IST, BidIn, RfqIn
 
-
 RANKING = text("""
     with latest as (
         select distinct on (carrier_key) * from bids

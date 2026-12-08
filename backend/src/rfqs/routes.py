@@ -6,7 +6,6 @@ from src.infra.db import Db
 from src.rfqs import service
 from src.rfqs.schema import BidIn, RfqIn
 
-
 router = APIRouter(prefix="/rfqs")
 
 

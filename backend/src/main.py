@@ -1,15 +1,14 @@
 import subprocess
 import sys
 
+import uvicorn
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import PlainTextResponse
-import uvicorn
 
 from src.infra.env import env
 from src.infra.errors import register
 from src.rfqs.routes import router
-
 
 app = FastAPI(title="gocomet_oa")
 app.add_middleware(CORSMiddleware, allow_origins=[env.WEB_URL], allow_methods=["*"], allow_headers=["*"])
