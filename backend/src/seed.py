@@ -23,6 +23,7 @@ async def fill(db: AsyncSession):
         Rfq(name="Pune to Kolkata, 18 pallets", start_at=at(180), original_close=at(300), close_at=at(300), forced_close_at=at(330), pickup_date=day(6), trigger_window=15, extension=10, trigger=Trigger.l1_change),
         Rfq(name="Mundra to Delhi ICD, reefer 20ft", start_at=at(-1500), original_close=at(-1440), close_at=at(-1432), forced_close_at=at(-1432), pickup_date=day(1), trigger_window=10, extension=5, trigger=Trigger.bid, min_decrement=Decimal(300), status=Status.force_closed),
         Rfq(name="Ahmedabad to Hyderabad, 9 tonnes", start_at=at(-2950), original_close=at(-2880), close_at=at(-2880), forced_close_at=at(-2860), pickup_date=day(1), trigger_window=5, extension=5, trigger=Trigger.l1_change, status=Status.closed),
+        Rfq(name="Kolkata to Guwahati, 14ft LCV", start_at=at(-4400), original_close=at(-4320), close_at=at(-4320), forced_close_at=at(-4300), pickup_date=day(1), trigger_window=10, extension=5, trigger=Trigger.bid, status=Status.closed),
     ]
     db.add_all(rfqs)
     await db.flush()
@@ -46,12 +47,13 @@ async def fill(db: AsyncSession):
         total = Decimal(freight) + Decimal(origin) + Decimal(destination)
         db.add(Bid(rfq_id=rfq.id, carrier=carrier, freight=Decimal(freight), origin=Decimal(origin), destination=Decimal(destination), transit_days=transit, valid_until=rfq.pickup_date + timedelta(days=7), created_at=at(minutes)))
         db.add(Log(rfq_id=rfq.id, kind=Kind.bid, message=f"{carrier} bid {total:,.2f}", meta={"carrier": carrier, "total": str(total)}, created_at=at(minutes)))
-    reefer, ftl = rfqs[3], rfqs[4]
+    reefer, ftl, empty = rfqs[3], rfqs[4], rfqs[5]
     db.add_all([
         Log(rfq_id=reefer.id, kind=Kind.extended, message=f"Extended by 5 min to {ist(at(-1435))}, bid received in the trigger window", meta={"old_close": at(-1440).isoformat(), "new_close": at(-1435).isoformat(), "trigger": "bid"}, created_at=at(-1443)),
         Log(rfq_id=reefer.id, kind=Kind.capped, message=f"Extended to the forced close, {ist(at(-1432))}, bid received in the trigger window", meta={"old_close": at(-1435).isoformat(), "new_close": at(-1432).isoformat(), "trigger": "bid"}, created_at=at(-1437)),
         Log(rfq_id=reefer.id, kind=Kind.force_closed, message=f"Force closed at {ist(at(-1432))}, L1 is Northline Freight at 67,750.00", meta={"close_at": at(-1432).isoformat(), "l1_carrier": "Northline Freight", "l1_total": "67750.00"}, created_at=at(-1432)),
         Log(rfq_id=ftl.id, kind=Kind.closed, message=f"Closed at {ist(at(-2880))}, L1 is Konkan Cargo Movers at 29,640.00", meta={"close_at": at(-2880).isoformat(), "l1_carrier": "Konkan Cargo Movers", "l1_total": "29640.00"}, created_at=at(-2880)),
+        Log(rfq_id=empty.id, kind=Kind.closed, message=f"Closed at {ist(at(-4320))}, no bids were placed", meta={"close_at": at(-4320).isoformat()}, created_at=at(-4320)),
     ])
 
 
@@ -63,4 +65,4 @@ async def run():
 
 def main():
     asyncio.run(run())
-    print("seeded 5 rfqs")
+    print("seeded 6 rfqs")
