@@ -40,6 +40,9 @@ export default function BidForm({ rfq, onPlaced }: { rfq: Rfq; onPlaced: () => v
       <Field label="Origin" type="number" inputMode="decimal" min="0" step="0.01" placeholder="0.00" error={errors.origin} {...charge("origin")} />
       <Field label="Destination" type="number" inputMode="decimal" min="0" step="0.01" placeholder="0.00" error={errors.destination} {...charge("destination")} />
     </div>
+
+
+    
     <div className="grid grid-cols-2 gap-3">
       <Field label="Transit time (days)" name="transit_days" type="number" min="1" placeholder="5" error={errors.transit_days} />
       <Field label="Quote valid until" name="valid_until" type="date" defaultValue={rfq.pickup_date} min={rfq.pickup_date} error={errors.valid_until} />
@@ -48,6 +51,9 @@ export default function BidForm({ rfq, onPlaced }: { rfq: Rfq; onPlaced: () => v
       <span className="text-sm">Total</span>
       <span className="font-mono text-lg font-semibold text-black">{money(total)}</span>
     </div>
+
+
+    
     {errors.total && <Notice danger>{errors.total}</Notice>}
     <p className="text-xs text-muted">Bidding again? Beat your last bid by at least {money(rfq.min_decrement)}. The quote must stay valid until pickup on {date(rfq.pickup_date)}.</p>
     {errors.form && <Notice danger>{errors.form}</Notice>}

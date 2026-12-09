@@ -9,16 +9,13 @@ A Brish Auction Bidding. With bid friegh prices down the auction stretch where n
 - High level design: [HLD.docx](HLD.docx)
 - Database model: [Database-model.docx](Database-model.docx)
 
-## What it does
+## I Build
 - Create an RFQ with a start, close, forced close and pickup date, plus the auction rules: trigger window (X), extension (Y), trigger type and minimum decrement.
 - Carriers quote freight, origin and destination charges, transit time and quote validity.
 - Bids are ranked L1, L2, L3 by total, using each carrier's latest bid.
 - A qualifying bid in the last X minutes pushes the close out by Y minutes, capped at the forced close.
 - The listing shows every auction's lowest bid, current close, forced close and status. The details page adds the ranking, the settings and an activity log that says why each extension happened.
 - A Celery job closes finished auctions every 30 seconds.
-
-## How it fits together
-Redis sits outside the bid path on purpose. Bids and page reads never touch it, so if the worker sleeps or Redis is down, bidding still works and statuses stay correct. Celery only records the final status and the closing log entry.
 
 ## Run it locally
 Set `DB_URL` in `api/.env`, then start the API:

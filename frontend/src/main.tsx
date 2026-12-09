@@ -2,14 +2,13 @@ import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
 import { createBrowserRouter, RouterProvider } from "react-router"
 import App from "@/App"
-import Errorpage from "@/Errorpage"
 import Create from "@/rfqs/Create"
 import Details from "@/rfqs/Details"
 import Listing from "@/rfqs/Listing"
 import "@/globals.css"
 
 const router = createBrowserRouter([
-  { path: "/", element: <App />, errorElement: <Errorpage />,
+  { path: "/", element: <App />,
     children: [ { index: true, element: <Listing /> },
       { path: "rfqs", children: [ { path: "new", element: <Create /> }, { path: ":id", element: <Details /> } ] },
     ],

@@ -53,6 +53,8 @@ export default function Details() {
         <dd className="text-xs text-muted">{fact.note}</dd>
       </div>)}
     </dl>
+
+    
     <section aria-labelledby="ranking" className="flex flex-col gap-2">
       <h2 id="ranking" className="font-heading text-xl font-bold text-black">Ranking</h2>
       {ranking.length === 0 && <Notice>{ended ? "No bids were placed, so there's no L1." : "No bids yet."}</Notice>}
@@ -85,6 +87,9 @@ export default function Details() {
         </table>
       </div>}
     </section>
+
+
+    
     <div className="grid gap-10 lg:grid-cols-5">
       <section aria-labelledby="activity" className="flex min-w-0 flex-col gap-2 lg:col-span-3">
         <h2 id="activity" className="font-heading text-xl font-bold text-black">Activity</h2>

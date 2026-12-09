@@ -16,6 +16,9 @@ export function useFetchData<T>(url: string, every = 0) {
   useEffect(() => {
     const controller = new AbortController()
     const timer = setTimeout(() => { controller.abort(); setError("The request timed out, retrying") }, 15000)
+
+
+    
     const load = async () => {
       try {
         const { data } = await api.get<T>(url, { signal: controller.signal })

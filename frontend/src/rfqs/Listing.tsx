@@ -16,11 +16,17 @@ export default function Listing() {
       </div>
       <Link to="/rfqs/new" className={buttonClass}>New RFQ</Link>
     </header>
+
+
+    
     {loading && <Notice>Loading auctions...</Notice>}
     {error && <Notice danger>{error}</Notice>}
     {data?.length === 0 && <Notice>No auctions yet. Create the first RFQ to get started.</Notice>}
     {!!data?.length && <div className="overflow-x-auto">
       <table className="w-full min-w-180 border-collapse text-left text-sm">
+
+
+        
         <thead>
           <tr className="border-b border-ink text-xs text-muted">
             <th className={`${cell} font-medium`}>RFQ</th>
@@ -40,6 +46,9 @@ export default function Listing() {
                   <span className="text-base text-black">{rfq.name}</span>
                 </Link>
               </td>
+
+
+              
               <td className={`${cell} text-right font-mono`}>{rfq.lowest === null ? <span className="font-body text-muted">No bids</span> : <span className="text-black">{money(rfq.lowest)}</span>}</td>
               <td className={`${cell} font-mono`}>{when(rfq.close_at)}{extended > 0 && <span className="ml-2 text-xs text-accent">+{extended} min</span>}</td>
               <td className={`${cell} font-mono`}>{when(rfq.forced_close_at)}</td>

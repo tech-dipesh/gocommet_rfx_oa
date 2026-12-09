@@ -23,6 +23,9 @@ export default function Create() {
     const entries = [...new FormData(e.currentTarget)].filter(([, value]) => value !== "")
     const body = Object.fromEntries(entries.map(([key, value]) => [key, stamps.includes(key) && typeof value === "string" ? toIso(value) : value]))
     setSending(true)
+
+
+    
     try {
       const { data } = await api.post<Rfq>("/rfqs", body)
       void navigate(`/rfqs/${data.id}`)
@@ -39,6 +42,9 @@ export default function Create() {
     </header>
     <form onSubmit={(e) => { void submit(e) }} className="flex flex-col gap-5" noValidate>
       <Field label="RFQ name" name="name" placeholder="e.g. Mumbai to Delhi, 22ft FTL" hint="It gets an ID like RFQ-1007 when you save." error={errors.name} />
+
+
+      
       <div className="grid gap-3 sm:grid-cols-3">
         <Field label="Bid start" name="start_at" type="datetime-local" defaultValue={istInput(2)} error={errors.start_at} />
         <Field label="Bid close" name="close_at" type="datetime-local" defaultValue={istInput(32)} error={errors.close_at} />
@@ -58,6 +64,8 @@ export default function Create() {
         </label>)}
         {errors.trigger && <Notice danger>{errors.trigger}</Notice>}
       </fieldset>
+
+      
       <p className="text-sm text-muted">A qualifying bid in the last {rule.x || "X"} min pushes the close out by {rule.y || "Y"} min. It never goes past the forced close.</p>
       {(errors.form ?? errors.body) && <Notice danger>{errors.form ?? errors.body}</Notice>}
       <div className="flex items-center gap-4">

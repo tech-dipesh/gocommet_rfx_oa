@@ -2,10 +2,16 @@ from datetime import UTC, date, datetime, timedelta, timezone
 from decimal import Decimal
 from typing import Annotated
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, ValidationInfo, field_validator
+from pydantic import (
+    AwareDatetime,
+    BaseModel,
+    ConfigDict,
+    Field,
+    ValidationInfo,
+    field_validator,
+)
 
 from src.rfqs.models import Trigger
-
 
 IST = timezone(timedelta(hours=5, minutes=30))
 Money = Annotated[Decimal, Field(ge=0, max_digits=12, decimal_places=2)]
