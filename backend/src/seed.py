@@ -25,6 +25,7 @@ async def fill(db: AsyncSession):
         Rfq(name="Ahmedabad to Hyderabad, 9 tonnes", start_at=at(-2950), original_close=at(-2880), close_at=at(-2880), forced_close_at=at(-2860), pickup_date=day(1), trigger_window=5, extension=5, trigger=Trigger.l1_change, status=Status.closed),
         Rfq(name="Kolkata to Guwahati, 14ft LCV", start_at=at(-4400), original_close=at(-4320), close_at=at(-4320), forced_close_at=at(-4300), pickup_date=day(1), trigger_window=10, extension=5, trigger=Trigger.bid, status=Status.closed),
     ]
+    for rfq in rfqs: rfq.created_at = min(rfq.start_at, now)
     db.add_all(rfqs)
     await db.flush()
     bids = [

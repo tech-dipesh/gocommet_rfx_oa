@@ -69,7 +69,7 @@ async def create(db: AsyncSession, body: RfqIn) -> dict:
 
 async def listing(db: AsyncSession) -> list[dict]:
     lowest = select(func.min(Bid.total)).where(Bid.rfq_id == Rfq.id).scalar_subquery()
-    rows = await db.execute(select(Rfq, lowest.label("lowest")).order_by(Rfq.created_at.desc()))
+    rows = await db.execute(select(Rfq, lowest.label("lowest")).order_by(Rfq.created_at.desc(), Rfq.ref.desc()))
     at = await clock(db)
     return [{**as_dict(rfq, at), "lowest": low} for rfq, low in rows]
 
